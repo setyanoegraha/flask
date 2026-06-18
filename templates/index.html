@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f9;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        input, select {
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            text-align: center;
+            font-size: 18px;
+            border-radius: 4px;
+        }
+        .diabetic {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .non-diabetic {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Diabetes Prediction</h1>
+        <form action="/predict" method="POST">
+            <label for="model">Choose Model:</label>
+            <select name="model" id="model" required>
+                {% for name in model_names %}
+                    <option value="{{ name }}">{{ name }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="pregnancies">Pregnancies:</label>
+            <input type="number" name="pregnancies" id="pregnancies" required min="0">
+
+            <label for="glucose">Glucose:</label>
+            <input type="number" name="glucose" id="glucose" required min="0">
+
+            <label for="blood_pressure">Blood Pressure:</label>
+            <input type="number" name="blood_pressure" id="blood_pressure" required min="0">
+
+            <label for="skin_thickness">Skin Thickness:</label>
+            <input type="number" name="skin_thickness" id="skin_thickness" required min="0">
+
+            <label for="insulin">Insulin:</label>
+            <input type="number" name="insulin" id="insulin" required min="0">
+
+            <label for="bmi">BMI:</label>
+            <input type="number" step="0.1" name="bmi" id="bmi" required min="0">
+
+            <label for="diabetes_pedigree">Diabetes Pedigree Function:</label>
+            <input type="number" step="0.001" name="diabetes_pedigree" id="diabetes_pedigree" required min="0">
+
+            <label for="age">Age:</label>
+            <input type="number" name="age" id="age" required min="0">
+
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if prediction %}
+            <div class="result {% if prediction == 'Diabetic' %}diabetic{% else %}non-diabetic{% endif %}">
+                Prediction: <strong>{{ prediction }}</strong>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
